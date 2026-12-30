@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="biometric-kmp">
+  <title>biometric-kmp</title>
+  <g fill="none" stroke="#6750A4" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 180V132A44 44 0 0 1 132 88H180"/>
+    <path d="M332 88H380A44 44 0 0 1 424 132V180"/>
+    <path d="M424 332V380A44 44 0 0 1 380 424H332"/>
+    <path d="M180 424H132A44 44 0 0 1 88 380V332"/>
+    <path d="M192 172V340" stroke-width="36"/>
+    <path d="M326 176L246 256L326 336" stroke="#9A82DB" stroke-width="36"/>
+  </g>
+</svg>

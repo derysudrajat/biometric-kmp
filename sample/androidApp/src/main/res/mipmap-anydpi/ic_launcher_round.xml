@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy (API 24-25) launcher icon; API 26+ uses mipmap-anydpi-v26. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:pathData="M96,0H416A96,96 0,0 1,512 96V416A96,96 0,0 1,416 512H96A96,96 0,0 1,0 416V96A96,96 0,0 1,96 0Z" android:fillColor="#F5F1FA" />
+    <group android:scaleX="0.8" android:scaleY="0.8" android:pivotX="256" android:pivotY="256">
+        <path android:pathData="M88,180V132A44,44 0,0 1,132 88H180" android:strokeColor="#6750A4" android:strokeWidth="34" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M332,88H380A44,44 0,0 1,424 132V180" android:strokeColor="#6750A4" android:strokeWidth="34" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M424,332V380A44,44 0,0 1,380 424H332" android:strokeColor="#6750A4" android:strokeWidth="34" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M180,424H132A44,44 0,0 1,88 380V332" android:strokeColor="#6750A4" android:strokeWidth="34" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M192,172V340" android:strokeColor="#6750A4" android:strokeWidth="36" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M326,176L246,256L326,336" android:strokeColor="#9A82DB" android:strokeWidth="36" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    </group>
+</vector>

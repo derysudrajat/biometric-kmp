@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner/banner-dark@2x.png">
+  <img alt="biometric-kmp: Biometric authentication for Kotlin Multiplatform" src="docs/banner/banner-light@2x.png">
+</picture>
+
 # biometric-kmp
 
 Kotlin Multiplatform biometric authentication for **Android** and **iOS**, with a **Compose Multiplatform** launcher.

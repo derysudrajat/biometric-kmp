@@ -11,9 +11,9 @@ Kotlin Multiplatform biometric authentication for **Android** and **iOS**, with 
 
 ```kotlin
 // commonMain
-implementation("io.github.derysudrajat:biometric-kmp-compose:<version>")
+implementation("io.github.derysudrajat:biometric-kmp-compose:0.1.0")
 // or without Compose
-implementation("io.github.derysudrajat:biometric-kmp:<version>")
+implementation("io.github.derysudrajat:biometric-kmp:0.1.0")
 ```
 
 ## Usage (Compose Multiplatform)

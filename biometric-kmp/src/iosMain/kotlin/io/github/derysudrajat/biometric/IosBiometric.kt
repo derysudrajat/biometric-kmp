@@ -41,16 +41,17 @@ public fun createBiometricLauncher(onResult: (BiometricResult) -> Unit): Biometr
         }
     }
 
-private fun NSError?.toBiometricResult(): BiometricResult {
-    val message = this?.localizedDescription
-    return when (this?.code) {
-        LAErrorUserCancel, LAErrorSystemCancel, LAErrorAppCancel, LAErrorUserFallback ->
-            BiometricResult.Canceled
+private fun NSError?.toBiometricResult(): BiometricResult =
+    laErrorToBiometricResult(this?.code, this?.localizedDescription)
 
-        LAErrorBiometryNotAvailable -> BiometricResult.Failure(BiometricError.NotAvailable, message)
-        LAErrorBiometryNotEnrolled -> BiometricResult.Failure(BiometricError.NotEnrolled, message)
-        LAErrorBiometryLockout -> BiometricResult.Failure(BiometricError.LockedOut, message)
-        LAErrorPasscodeNotSet -> BiometricResult.Failure(BiometricError.NoDeviceCredential, message)
-        else -> BiometricResult.Failure(BiometricError.Unknown, message)
-    }
+/** Maps an `LAError` code (null when there is no error object) to a [BiometricResult]. */
+internal fun laErrorToBiometricResult(code: Long?, message: String?): BiometricResult = when (code) {
+    LAErrorUserCancel, LAErrorSystemCancel, LAErrorAppCancel, LAErrorUserFallback ->
+        BiometricResult.Canceled
+
+    LAErrorBiometryNotAvailable -> BiometricResult.Failure(BiometricError.NotAvailable, message)
+    LAErrorBiometryNotEnrolled -> BiometricResult.Failure(BiometricError.NotEnrolled, message)
+    LAErrorBiometryLockout -> BiometricResult.Failure(BiometricError.LockedOut, message)
+    LAErrorPasscodeNotSet -> BiometricResult.Failure(BiometricError.NoDeviceCredential, message)
+    else -> BiometricResult.Failure(BiometricError.Unknown, message)
 }

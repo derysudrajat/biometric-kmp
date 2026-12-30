@@ -1,0 +1,84 @@
+public final class io/github/derysudrajat/biometric/AndroidBiometricKt {
+	public static final fun registerBiometricLauncher (Landroidx/activity/ComponentActivity;Lkotlin/jvm/functions/Function1;)Lio/github/derysudrajat/biometric/BiometricLauncher;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricError : java/lang/Enum {
+	public static final field LockedOut Lio/github/derysudrajat/biometric/BiometricError;
+	public static final field NoDeviceCredential Lio/github/derysudrajat/biometric/BiometricError;
+	public static final field NotAvailable Lio/github/derysudrajat/biometric/BiometricError;
+	public static final field NotEnrolled Lio/github/derysudrajat/biometric/BiometricError;
+	public static final field Timeout Lio/github/derysudrajat/biometric/BiometricError;
+	public static final field Unknown Lio/github/derysudrajat/biometric/BiometricError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/derysudrajat/biometric/BiometricError;
+	public static fun values ()[Lio/github/derysudrajat/biometric/BiometricError;
+}
+
+public abstract interface class io/github/derysudrajat/biometric/BiometricLauncher {
+	public abstract fun launch (Lio/github/derysudrajat/biometric/BiometricRequest;)V
+}
+
+public final class io/github/derysudrajat/biometric/BiometricRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lio/github/derysudrajat/biometric/BiometricStrength;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;)Lio/github/derysudrajat/biometric/BiometricRequest;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowDeviceCredential ()Z
+	public final fun getCancelText ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getStrength ()Lio/github/derysudrajat/biometric/BiometricStrength;
+	public final fun getSubtitle ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/derysudrajat/biometric/BiometricResult {
+}
+
+public final class io/github/derysudrajat/biometric/BiometricResult$Canceled : io/github/derysudrajat/biometric/BiometricResult {
+	public static final field INSTANCE Lio/github/derysudrajat/biometric/BiometricResult$Canceled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricResult$Failure : io/github/derysudrajat/biometric/BiometricResult {
+	public fun <init> (Lio/github/derysudrajat/biometric/BiometricError;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/derysudrajat/biometric/BiometricError;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/derysudrajat/biometric/BiometricError;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lio/github/derysudrajat/biometric/BiometricError;Ljava/lang/String;)Lio/github/derysudrajat/biometric/BiometricResult$Failure;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricResult$Failure;Lio/github/derysudrajat/biometric/BiometricError;Ljava/lang/String;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Lio/github/derysudrajat/biometric/BiometricError;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricResult$Success : io/github/derysudrajat/biometric/BiometricResult {
+	public static final field INSTANCE Lio/github/derysudrajat/biometric/BiometricResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricStrength : java/lang/Enum {
+	public static final field Strong Lio/github/derysudrajat/biometric/BiometricStrength;
+	public static final field Weak Lio/github/derysudrajat/biometric/BiometricStrength;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/derysudrajat/biometric/BiometricStrength;
+	public static fun values ()[Lio/github/derysudrajat/biometric/BiometricStrength;
+}
+
+public abstract interface annotation class io/github/derysudrajat/biometric/InternalBiometricApi : java/lang/annotation/Annotation {
+}
+

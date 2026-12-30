@@ -6,8 +6,18 @@ plugins {
     alias(libs.plugins.maven.publish)
 }
 
+@OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
 kotlin {
     explicitApi()
+
+    // Public API (ABI) check: `./gradlew checkKotlinAbi`; after an intended API change run `updateKotlinAbi`.
+    abiValidation {
+        filters {
+            exclude {
+                annotatedWith.add("io.github.derysudrajat.biometric.InternalBiometricApi")
+            }
+        }
+    }
     jvmToolchain(17)
 
     android {

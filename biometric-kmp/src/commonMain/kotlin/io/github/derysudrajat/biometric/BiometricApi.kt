@@ -57,11 +57,18 @@ public enum class BiometricError {
 
 /** Final result of one authentication prompt. */
 public sealed interface BiometricResult {
+    /** The user authenticated successfully. */
     public data object Success : BiometricResult
 
     /** The user, the system or the app dismissed the prompt. */
     public data object Canceled : BiometricResult
 
+    /**
+     * Authentication could not complete.
+     *
+     * @property error platform-independent reason.
+     * @property message platform message, suitable for logging; may be localized.
+     */
     public data class Failure(
         val error: BiometricError,
         val message: String? = null,

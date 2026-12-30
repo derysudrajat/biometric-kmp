@@ -1,0 +1,4 @@
+public final class io/github/derysudrajat/biometric/compose/RememberBiometricLauncher_androidKt {
+	public static final fun rememberBiometricLauncher (Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Lio/github/derysudrajat/biometric/BiometricLauncher;
+}
+

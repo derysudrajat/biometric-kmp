@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <biometric-kmp:biometric-kmp-compose>
+final fun io.github.derysudrajat.biometric.compose/rememberBiometricLauncher(kotlin/Function1<io.github.derysudrajat.biometric/BiometricResult, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int): io.github.derysudrajat.biometric/BiometricLauncher // io.github.derysudrajat.biometric.compose/rememberBiometricLauncher|rememberBiometricLauncher(kotlin.Function1<io.github.derysudrajat.biometric.BiometricResult,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]

@@ -71,9 +71,15 @@ sample/iosApp/            iOS host app (Xcode) for the sample
 ./gradlew :sample:androidApp:installDebug         # run sample on device/emulator
 ./gradlew :biometric-kmp:allTests                 # tests (Android host + iOS simulator)
 ./gradlew publishToMavenLocal                     # local publish, no signing needed
+./gradlew checkKotlinAbi                          # public API check against api/ dumps
+./gradlew updateKotlinAbi                         # after an intended public API change
 ```
 
-iOS sample: open `sample/iosApp/iosApp.xcodeproj` in Xcode (or use an iOS run configuration in Android Studio with the Kotlin Multiplatform plugin) and run on a simulator. Simulate Face ID with **Features → Face ID → Enrolled**, then **Matching Face** / **Non-matching Face** while the prompt is open.
+### API compatibility
+
+The public API of each library module is recorded in its `api/` folder (Kotlin built-in ABI validation). `checkKotlinAbi` fails when the public API changes without an updated dump, so breaking changes are always intentional and visible in review. Declarations marked `@InternalBiometricApi` are excluded and may change at any time.
+
+iOS sample: run `scripts/run-ios-simulator.sh` (also available as the **iosApp (Simulator)** run configuration in Android Studio), or open `sample/iosApp/iosApp.xcodeproj` in Xcode and run on a simulator. Simulate Face ID with **Features → Face ID → Enrolled**, then **Matching Face** / **Non-matching Face** while the prompt is open.
 
 Emulator fingerprint: enroll a fingerprint in Settings, then `adb -e emu finger touch 1` while the prompt is open.
 

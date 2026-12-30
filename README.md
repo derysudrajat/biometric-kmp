@@ -46,12 +46,14 @@ iOS without Compose: `createBiometricLauncher { result -> }`.
 
 | | Android | iOS |
 |---|---|---|
-| Min version | API 24 | iOS (Kotlin/Native default) |
+| Min version | API 24 | iOS 14 (same as Compose Multiplatform 1.13) |
 | Required setup | Host is a `ComponentActivity` | `NSFaceIDUsageDescription` in Info.plist |
 | Strong vs weak | Class 3 vs Class 2 | Face ID / Touch ID are always strong |
 | Device credential | PIN / pattern / password | Device passcode |
 
 Android limits: on API 28–29, `Strong` + `allowDeviceCredential` is not supported by the platform.
+
+iOS note: when linking an app with a deployment target below 18.5, Xcode may warn that `libicu.icudtl_dat.o` "was built for newer iOS-simulator version (18.5)". That object is ICU data shipped by Compose Multiplatform, not code; the warning is harmless.
 
 ## Project structure
 

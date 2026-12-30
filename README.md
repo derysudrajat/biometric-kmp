@@ -7,6 +7,15 @@ Kotlin Multiplatform biometric authentication for **Android** and **iOS**, with 
 
 > Status: early development (0.x). API may change.
 
+## Screenshots
+
+Same shared Compose UI on both platforms (`sample/`):
+
+| | Android (fingerprint) | iOS (Face ID) |
+|---|:---:|:---:|
+| **Ready** | <img src="docs/images/android-home.png" width="240" alt="Android sample before authentication"> | <img src="docs/images/ios-home.png" width="240" alt="iOS sample before authentication"> |
+| **Success** | <img src="docs/images/android-result.png" width="240" alt="Android sample after successful authentication"> | <img src="docs/images/ios-result.png" width="240" alt="iOS sample after successful authentication"> |
+
 ## Install
 
 ```kotlin

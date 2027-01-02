@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2.0)
+## 0.2.0 — 2027-01-02
 - New optional `BiometricRequest.summary` (`BiometricSummary`): bulleted or plain list. Android shows it in the prompt body (`BodyContent.VerticalList`); iOS displays it in the native UIKit pre-authentication review sheet (or appends it to `localizedReason` when `reviewSheetMode = Never`).
 - New optional `BiometricRequest.fallbacks` (`BiometricFallback`, `BiometricFallbackIcon`): Android maps them to `Fallback.CustomOption` ("Verify another way"). On iOS, the native review sheet lists all fallbacks upfront with SF Symbols; when `reviewSheetMode = Never`, tapping the fallback button after a failed attempt opens a native `UIAlertController` action sheet listing all fallbacks plus passcode when `allowDeviceCredential = true`.
 - New `BiometricRequest.reviewSheetMode` (`BiometricReviewSheetMode`: `WhenNeeded` default, `Always`, `Never`) and `BiometricRequest.iosOptions` (`IosBiometricOptions`: `confirmButtonText`, `fallbackButtonText`, `passcodeButtonText`, `accentColorArgb`).

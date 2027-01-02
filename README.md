@@ -43,9 +43,9 @@ Passing `reviewSheet = { scope -> ... }` to `rememberBiometricLauncher` renders 
 
 ```kotlin
 // commonMain
-implementation("io.github.derysudrajat:biometric-kmp-compose:0.1.0")
+implementation("io.github.derysudrajat:biometric-kmp-compose:0.2.0")
 // or without Compose
-implementation("io.github.derysudrajat:biometric-kmp:0.1.0")
+implementation("io.github.derysudrajat:biometric-kmp:0.2.0")
 ```
 
 ## Usage (Compose Multiplatform)

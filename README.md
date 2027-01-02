@@ -16,10 +16,28 @@ Kotlin Multiplatform biometric authentication for **Android** and **iOS**, with 
 
 Same shared Compose UI on both platforms (`sample/`):
 
+### Basic authentication
+
 | | Android (fingerprint) | iOS (Face ID) |
 |---|:---:|:---:|
 | **Ready** | <img src="docs/images/android-home.png" width="240" alt="Android sample before authentication"> | <img src="docs/images/ios-home.png" width="240" alt="iOS sample before authentication"> |
 | **Success** | <img src="docs/images/android-result.png" width="240" alt="Android sample after successful authentication"> | <img src="docs/images/ios-result.png" width="240" alt="iOS sample after successful authentication"> |
+
+### Default: transaction summary & custom fallbacks
+
+Without a custom sheet, Android renders the summary and fallbacks inside the OS `BiometricPrompt` (1.4.0), and iOS presents a native UIKit review sheet before Face ID / Touch ID:
+
+| Android — OS summary prompt | Android — OS fallback sheet | iOS — Native UIKit review sheet |
+|:---:|:---:|:---:|
+| <img src="docs/images/android-native-summary.png" width="260" alt="Android OS BiometricPrompt showing transaction summary and Verify another way"> | <img src="docs/images/android-native-fallbacks.png" width="260" alt="Android OS BiometricPrompt fallback options sheet"> | <img src="docs/images/ios-native-review-sheet.png" width="200" alt="iOS native UIKit pre-prompt review sheet with summary, Face ID button, and fallback options"> |
+
+### Custom Compose `reviewSheet` slot
+
+Passing `reviewSheet = { scope -> ... }` to `rememberBiometricLauncher` renders your own Compose UI on both platforms; confirming launches a clean OS biometric prompt without duplicating the summary:
+
+| Android — Custom Compose sheet | Android — OS prompt after confirm | iOS — Custom Compose sheet |
+|:---:|:---:|:---:|
+| <img src="docs/images/android-custom-sheet.png" width="260" alt="Android custom Material 3 review sheet"> | <img src="docs/images/android-custom-prompt.png" width="260" alt="Android OS BiometricPrompt after confirming custom sheet without duplicated summary"> | <img src="docs/images/ios-custom-sheet.png" width="200" alt="iOS custom Material 3 review sheet"> |
 
 ## Install
 
@@ -37,6 +55,7 @@ val launcher = rememberBiometricLauncher { result ->
     when (result) {
         BiometricResult.Success -> { /* unlocked */ }
         BiometricResult.Canceled -> { /* user dismissed */ }
+        is BiometricResult.FallbackSelected -> { /* result.fallback.id, e.g. "password" */ }
         is BiometricResult.Failure -> { /* result.error, result.message */ }
     }
 }
@@ -51,6 +70,56 @@ Button(onClick = {
         )
     )
 }) { Text("Unlock") }
+```
+
+### Optional: transaction summary and custom fallbacks
+
+Both are off by default. Turn them on per request:
+
+```kotlin
+BiometricRequest(
+    title = "Confirm transfer",
+    subtitle = "Sample Bank",
+    reason = "Confirm your transfer",
+    allowDeviceCredential = false,
+    summary = BiometricSummary(
+        title = "Transaction summary",
+        items = listOf("Amount: Rp 1.500.000", "To: Budi Santoso", "Fee: Rp 0"),
+        bulleted = true,                       // false = plain lines
+    ),
+    fallbacks = listOf(
+        BiometricFallback(id = "password", text = "Use password", icon = BiometricFallbackIcon.Password),
+        BiometricFallback(id = "qr", text = "Scan QR code", icon = BiometricFallbackIcon.QrCode),
+    ),
+    reviewSheetMode = BiometricReviewSheetMode.WhenNeeded, // default (WhenNeeded / Always / Never)
+    iosOptions = IosBiometricOptions(
+        confirmButtonText = "Confirm with Face ID",         // null = auto per biometry type
+        fallbackButtonText = "Verify another way",
+        passcodeButtonText = "Use passcode",
+        accentColorArgb = 0xFF0066CC,                       // null = host app tint
+    ),
+)
+```
+
+When the user picks a fallback you get `BiometricResult.FallbackSelected(fallback)` and run that flow yourself.
+At most `BiometricRequest.MAX_FALLBACKS` (4) options, and `allowDeviceCredential = true` uses one of them.
+
+| | Android (androidx.biometric 1.4.0) | iOS (LocalAuthentication + UIKit) |
+|---|---|---|
+| Summary (default) | Shown inside the system `BiometricPrompt` as a bulleted or plain list (OS anti-spoofing UI, text only) | Shown in a native UIKit review sheet before Face ID / Touch ID (`reviewSheetMode = WhenNeeded` or `Always`). With `Never`, appended to `localizedReason` (Touch ID / passcode only) |
+| Fallbacks (default) | All shown under "Verify another way", with icons | All shown upfront in the native UIKit review sheet with SF Symbols. With `Never`, tapping the fallback button after a failed attempt opens a native action sheet listing all fallbacks (plus passcode if `allowDeviceCredential = true`) |
+| Custom Compose sheet | Pass `reviewSheet = { scope -> ... }` to `rememberBiometricLauncher` to show your own Compose UI on both Android and iOS (OS prompt runs without duplicating summary/fallbacks) | Same custom Compose slot replaces the native UIKit review sheet |
+
+> Security note: review sheets (native UIKit on iOS, or a custom Compose `reviewSheet` slot on either platform) are rendered in app UI, not by the OS biometric window, so they do not carry Android `BiometricPrompt`'s OS-level anti-spoofing guarantee.
+
+```kotlin
+val launcher = rememberBiometricLauncher(
+    reviewSheet = { scope ->
+        // Your own Material 3 / branded ModalBottomSheet
+        // scope.request, scope.isAuthenticating, scope.confirm(), scope.selectFallback(f), scope.cancel()
+    },
+    onResult = { result -> /* handle result */ },
+)
 ```
 
 Android without Compose: `registerBiometricLauncher { result -> }` on a `ComponentActivity` (call it during initialization).

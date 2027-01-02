@@ -1,3 +1,15 @@
+public abstract interface class io/github/derysudrajat/biometric/compose/BiometricReviewScope {
+	public abstract fun cancel ()V
+	public abstract fun confirm ()V
+	public abstract fun getRequest ()Lio/github/derysudrajat/biometric/BiometricRequest;
+	public abstract fun isAuthenticating ()Z
+	public abstract fun selectFallback (Lio/github/derysudrajat/biometric/BiometricFallback;)V
+}
+
+public final class io/github/derysudrajat/biometric/compose/RememberBiometricLauncherKt {
+	public static final fun rememberBiometricLauncher (Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Lio/github/derysudrajat/biometric/BiometricLauncher;
+}
+
 public final class io/github/derysudrajat/biometric/compose/RememberBiometricLauncher_androidKt {
 	public static final fun rememberBiometricLauncher (Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;I)Lio/github/derysudrajat/biometric/BiometricLauncher;
 }

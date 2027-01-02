@@ -37,6 +37,7 @@ kotlin {
         commonMain.dependencies {
             api(project(":biometric-kmp"))
             implementation(libs.compose.runtime)
+            implementation(libs.compose.runtime.saveable)
         }
         androidMain.dependencies {
             implementation(libs.androidx.biometric.compose)

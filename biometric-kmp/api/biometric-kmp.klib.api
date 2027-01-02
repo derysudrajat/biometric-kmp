@@ -25,6 +25,31 @@ final enum class io.github.derysudrajat.biometric/BiometricError : kotlin/Enum<i
     final fun values(): kotlin/Array<io.github.derysudrajat.biometric/BiometricError> // io.github.derysudrajat.biometric/BiometricError.values|values#static(){}[0]
 }
 
+final enum class io.github.derysudrajat.biometric/BiometricFallbackIcon : kotlin/Enum<io.github.derysudrajat.biometric/BiometricFallbackIcon> { // io.github.derysudrajat.biometric/BiometricFallbackIcon|null[0]
+    enum entry Account // io.github.derysudrajat.biometric/BiometricFallbackIcon.Account|null[0]
+    enum entry Generic // io.github.derysudrajat.biometric/BiometricFallbackIcon.Generic|null[0]
+    enum entry Password // io.github.derysudrajat.biometric/BiometricFallbackIcon.Password|null[0]
+    enum entry QrCode // io.github.derysudrajat.biometric/BiometricFallbackIcon.QrCode|null[0]
+
+    final val entries // io.github.derysudrajat.biometric/BiometricFallbackIcon.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.derysudrajat.biometric/BiometricFallbackIcon> // io.github.derysudrajat.biometric/BiometricFallbackIcon.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.derysudrajat.biometric/BiometricFallbackIcon // io.github.derysudrajat.biometric/BiometricFallbackIcon.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.derysudrajat.biometric/BiometricFallbackIcon> // io.github.derysudrajat.biometric/BiometricFallbackIcon.values|values#static(){}[0]
+}
+
+final enum class io.github.derysudrajat.biometric/BiometricReviewSheetMode : kotlin/Enum<io.github.derysudrajat.biometric/BiometricReviewSheetMode> { // io.github.derysudrajat.biometric/BiometricReviewSheetMode|null[0]
+    enum entry Always // io.github.derysudrajat.biometric/BiometricReviewSheetMode.Always|null[0]
+    enum entry Never // io.github.derysudrajat.biometric/BiometricReviewSheetMode.Never|null[0]
+    enum entry WhenNeeded // io.github.derysudrajat.biometric/BiometricReviewSheetMode.WhenNeeded|null[0]
+
+    final val entries // io.github.derysudrajat.biometric/BiometricReviewSheetMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.derysudrajat.biometric/BiometricReviewSheetMode> // io.github.derysudrajat.biometric/BiometricReviewSheetMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.derysudrajat.biometric/BiometricReviewSheetMode // io.github.derysudrajat.biometric/BiometricReviewSheetMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.derysudrajat.biometric/BiometricReviewSheetMode> // io.github.derysudrajat.biometric/BiometricReviewSheetMode.values|values#static(){}[0]
+}
+
 final enum class io.github.derysudrajat.biometric/BiometricStrength : kotlin/Enum<io.github.derysudrajat.biometric/BiometricStrength> { // io.github.derysudrajat.biometric/BiometricStrength|null[0]
     enum entry Strong // io.github.derysudrajat.biometric/BiometricStrength.Strong|null[0]
     enum entry Weak // io.github.derysudrajat.biometric/BiometricStrength.Weak|null[0]
@@ -57,6 +82,19 @@ sealed interface io.github.derysudrajat.biometric/BiometricResult { // io.github
         final fun toString(): kotlin/String // io.github.derysudrajat.biometric/BiometricResult.Failure.toString|toString(){}[0]
     }
 
+    final class FallbackSelected : io.github.derysudrajat.biometric/BiometricResult { // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected|null[0]
+        constructor <init>(io.github.derysudrajat.biometric/BiometricFallback) // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.<init>|<init>(io.github.derysudrajat.biometric.BiometricFallback){}[0]
+
+        final val fallback // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.fallback|{}fallback[0]
+            final fun <get-fallback>(): io.github.derysudrajat.biometric/BiometricFallback // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.fallback.<get-fallback>|<get-fallback>(){}[0]
+
+        final fun component1(): io.github.derysudrajat.biometric/BiometricFallback // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.component1|component1(){}[0]
+        final fun copy(io.github.derysudrajat.biometric/BiometricFallback = ...): io.github.derysudrajat.biometric/BiometricResult.FallbackSelected // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.copy|copy(io.github.derysudrajat.biometric.BiometricFallback){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.derysudrajat.biometric/BiometricResult.FallbackSelected.toString|toString(){}[0]
+    }
+
     final object Canceled : io.github.derysudrajat.biometric/BiometricResult { // io.github.derysudrajat.biometric/BiometricResult.Canceled|null[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricResult.Canceled.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.derysudrajat.biometric/BiometricResult.Canceled.hashCode|hashCode(){}[0]
@@ -70,32 +108,109 @@ sealed interface io.github.derysudrajat.biometric/BiometricResult { // io.github
     }
 }
 
+final class io.github.derysudrajat.biometric/BiometricFallback { // io.github.derysudrajat.biometric/BiometricFallback|null[0]
+    constructor <init>(kotlin/String, kotlin/String, io.github.derysudrajat.biometric/BiometricFallbackIcon = ...) // io.github.derysudrajat.biometric/BiometricFallback.<init>|<init>(kotlin.String;kotlin.String;io.github.derysudrajat.biometric.BiometricFallbackIcon){}[0]
+
+    final val icon // io.github.derysudrajat.biometric/BiometricFallback.icon|{}icon[0]
+        final fun <get-icon>(): io.github.derysudrajat.biometric/BiometricFallbackIcon // io.github.derysudrajat.biometric/BiometricFallback.icon.<get-icon>|<get-icon>(){}[0]
+    final val id // io.github.derysudrajat.biometric/BiometricFallback.id|{}id[0]
+        final fun <get-id>(): kotlin/String // io.github.derysudrajat.biometric/BiometricFallback.id.<get-id>|<get-id>(){}[0]
+    final val text // io.github.derysudrajat.biometric/BiometricFallback.text|{}text[0]
+        final fun <get-text>(): kotlin/String // io.github.derysudrajat.biometric/BiometricFallback.text.<get-text>|<get-text>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.derysudrajat.biometric/BiometricFallback.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.derysudrajat.biometric/BiometricFallback.component2|component2(){}[0]
+    final fun component3(): io.github.derysudrajat.biometric/BiometricFallbackIcon // io.github.derysudrajat.biometric/BiometricFallback.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricFallbackIcon = ...): io.github.derysudrajat.biometric/BiometricFallback // io.github.derysudrajat.biometric/BiometricFallback.copy|copy(kotlin.String;kotlin.String;io.github.derysudrajat.biometric.BiometricFallbackIcon){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricFallback.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.derysudrajat.biometric/BiometricFallback.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.derysudrajat.biometric/BiometricFallback.toString|toString(){}[0]
+}
+
 final class io.github.derysudrajat.biometric/BiometricRequest { // io.github.derysudrajat.biometric/BiometricRequest|null[0]
-    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricStrength = ..., kotlin/Boolean = ..., kotlin/String = ...) // io.github.derysudrajat.biometric/BiometricRequest.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String;io.github.derysudrajat.biometric.BiometricStrength;kotlin.Boolean;kotlin.String){}[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricStrength = ..., kotlin/Boolean = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricSummary? = ..., kotlin.collections/List<io.github.derysudrajat.biometric/BiometricFallback> = ..., io.github.derysudrajat.biometric/BiometricReviewSheetMode = ..., io.github.derysudrajat.biometric/IosBiometricOptions = ...) // io.github.derysudrajat.biometric/BiometricRequest.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String;io.github.derysudrajat.biometric.BiometricStrength;kotlin.Boolean;kotlin.String;io.github.derysudrajat.biometric.BiometricSummary?;kotlin.collections.List<io.github.derysudrajat.biometric.BiometricFallback>;io.github.derysudrajat.biometric.BiometricReviewSheetMode;io.github.derysudrajat.biometric.IosBiometricOptions){}[0]
 
     final val allowDeviceCredential // io.github.derysudrajat.biometric/BiometricRequest.allowDeviceCredential|{}allowDeviceCredential[0]
         final fun <get-allowDeviceCredential>(): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricRequest.allowDeviceCredential.<get-allowDeviceCredential>|<get-allowDeviceCredential>(){}[0]
     final val cancelText // io.github.derysudrajat.biometric/BiometricRequest.cancelText|{}cancelText[0]
         final fun <get-cancelText>(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.cancelText.<get-cancelText>|<get-cancelText>(){}[0]
+    final val fallbacks // io.github.derysudrajat.biometric/BiometricRequest.fallbacks|{}fallbacks[0]
+        final fun <get-fallbacks>(): kotlin.collections/List<io.github.derysudrajat.biometric/BiometricFallback> // io.github.derysudrajat.biometric/BiometricRequest.fallbacks.<get-fallbacks>|<get-fallbacks>(){}[0]
+    final val iosOptions // io.github.derysudrajat.biometric/BiometricRequest.iosOptions|{}iosOptions[0]
+        final fun <get-iosOptions>(): io.github.derysudrajat.biometric/IosBiometricOptions // io.github.derysudrajat.biometric/BiometricRequest.iosOptions.<get-iosOptions>|<get-iosOptions>(){}[0]
     final val reason // io.github.derysudrajat.biometric/BiometricRequest.reason|{}reason[0]
         final fun <get-reason>(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.reason.<get-reason>|<get-reason>(){}[0]
+    final val reviewSheetMode // io.github.derysudrajat.biometric/BiometricRequest.reviewSheetMode|{}reviewSheetMode[0]
+        final fun <get-reviewSheetMode>(): io.github.derysudrajat.biometric/BiometricReviewSheetMode // io.github.derysudrajat.biometric/BiometricRequest.reviewSheetMode.<get-reviewSheetMode>|<get-reviewSheetMode>(){}[0]
     final val strength // io.github.derysudrajat.biometric/BiometricRequest.strength|{}strength[0]
         final fun <get-strength>(): io.github.derysudrajat.biometric/BiometricStrength // io.github.derysudrajat.biometric/BiometricRequest.strength.<get-strength>|<get-strength>(){}[0]
     final val subtitle // io.github.derysudrajat.biometric/BiometricRequest.subtitle|{}subtitle[0]
         final fun <get-subtitle>(): kotlin/String? // io.github.derysudrajat.biometric/BiometricRequest.subtitle.<get-subtitle>|<get-subtitle>(){}[0]
+    final val summary // io.github.derysudrajat.biometric/BiometricRequest.summary|{}summary[0]
+        final fun <get-summary>(): io.github.derysudrajat.biometric/BiometricSummary? // io.github.derysudrajat.biometric/BiometricRequest.summary.<get-summary>|<get-summary>(){}[0]
     final val title // io.github.derysudrajat.biometric/BiometricRequest.title|{}title[0]
         final fun <get-title>(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.title.<get-title>|<get-title>(){}[0]
 
     final fun component1(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.component1|component1(){}[0]
+    final fun component10(): io.github.derysudrajat.biometric/IosBiometricOptions // io.github.derysudrajat.biometric/BiometricRequest.component10|component10(){}[0]
     final fun component2(): kotlin/String? // io.github.derysudrajat.biometric/BiometricRequest.component2|component2(){}[0]
     final fun component3(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.component3|component3(){}[0]
     final fun component4(): io.github.derysudrajat.biometric/BiometricStrength // io.github.derysudrajat.biometric/BiometricRequest.component4|component4(){}[0]
     final fun component5(): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricRequest.component5|component5(){}[0]
     final fun component6(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.component6|component6(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricStrength = ..., kotlin/Boolean = ..., kotlin/String = ...): io.github.derysudrajat.biometric/BiometricRequest // io.github.derysudrajat.biometric/BiometricRequest.copy|copy(kotlin.String;kotlin.String?;kotlin.String;io.github.derysudrajat.biometric.BiometricStrength;kotlin.Boolean;kotlin.String){}[0]
+    final fun component7(): io.github.derysudrajat.biometric/BiometricSummary? // io.github.derysudrajat.biometric/BiometricRequest.component7|component7(){}[0]
+    final fun component8(): kotlin.collections/List<io.github.derysudrajat.biometric/BiometricFallback> // io.github.derysudrajat.biometric/BiometricRequest.component8|component8(){}[0]
+    final fun component9(): io.github.derysudrajat.biometric/BiometricReviewSheetMode // io.github.derysudrajat.biometric/BiometricRequest.component9|component9(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricStrength = ..., kotlin/Boolean = ..., kotlin/String = ..., io.github.derysudrajat.biometric/BiometricSummary? = ..., kotlin.collections/List<io.github.derysudrajat.biometric/BiometricFallback> = ..., io.github.derysudrajat.biometric/BiometricReviewSheetMode = ..., io.github.derysudrajat.biometric/IosBiometricOptions = ...): io.github.derysudrajat.biometric/BiometricRequest // io.github.derysudrajat.biometric/BiometricRequest.copy|copy(kotlin.String;kotlin.String?;kotlin.String;io.github.derysudrajat.biometric.BiometricStrength;kotlin.Boolean;kotlin.String;io.github.derysudrajat.biometric.BiometricSummary?;kotlin.collections.List<io.github.derysudrajat.biometric.BiometricFallback>;io.github.derysudrajat.biometric.BiometricReviewSheetMode;io.github.derysudrajat.biometric.IosBiometricOptions){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricRequest.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.derysudrajat.biometric/BiometricRequest.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.derysudrajat.biometric/BiometricRequest.toString|toString(){}[0]
+
+    final object Companion { // io.github.derysudrajat.biometric/BiometricRequest.Companion|null[0]
+        final const val MAX_FALLBACKS // io.github.derysudrajat.biometric/BiometricRequest.Companion.MAX_FALLBACKS|{}MAX_FALLBACKS[0]
+            final fun <get-MAX_FALLBACKS>(): kotlin/Int // io.github.derysudrajat.biometric/BiometricRequest.Companion.MAX_FALLBACKS.<get-MAX_FALLBACKS>|<get-MAX_FALLBACKS>(){}[0]
+    }
+}
+
+final class io.github.derysudrajat.biometric/BiometricSummary { // io.github.derysudrajat.biometric/BiometricSummary|null[0]
+    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin/String? = ..., kotlin/Boolean = ...) // io.github.derysudrajat.biometric/BiometricSummary.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.String?;kotlin.Boolean){}[0]
+
+    final val bulleted // io.github.derysudrajat.biometric/BiometricSummary.bulleted|{}bulleted[0]
+        final fun <get-bulleted>(): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricSummary.bulleted.<get-bulleted>|<get-bulleted>(){}[0]
+    final val items // io.github.derysudrajat.biometric/BiometricSummary.items|{}items[0]
+        final fun <get-items>(): kotlin.collections/List<kotlin/String> // io.github.derysudrajat.biometric/BiometricSummary.items.<get-items>|<get-items>(){}[0]
+    final val title // io.github.derysudrajat.biometric/BiometricSummary.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // io.github.derysudrajat.biometric/BiometricSummary.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin.collections/List<kotlin/String> // io.github.derysudrajat.biometric/BiometricSummary.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.derysudrajat.biometric/BiometricSummary.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricSummary.component3|component3(){}[0]
+    final fun copy(kotlin.collections/List<kotlin/String> = ..., kotlin/String? = ..., kotlin/Boolean = ...): io.github.derysudrajat.biometric/BiometricSummary // io.github.derysudrajat.biometric/BiometricSummary.copy|copy(kotlin.collections.List<kotlin.String>;kotlin.String?;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.derysudrajat.biometric/BiometricSummary.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.derysudrajat.biometric/BiometricSummary.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.derysudrajat.biometric/BiometricSummary.toString|toString(){}[0]
+}
+
+final class io.github.derysudrajat.biometric/IosBiometricOptions { // io.github.derysudrajat.biometric/IosBiometricOptions|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Long? = ...) // io.github.derysudrajat.biometric/IosBiometricOptions.<init>|<init>(kotlin.String?;kotlin.String;kotlin.String;kotlin.Long?){}[0]
+
+    final val accentColorArgb // io.github.derysudrajat.biometric/IosBiometricOptions.accentColorArgb|{}accentColorArgb[0]
+        final fun <get-accentColorArgb>(): kotlin/Long? // io.github.derysudrajat.biometric/IosBiometricOptions.accentColorArgb.<get-accentColorArgb>|<get-accentColorArgb>(){}[0]
+    final val confirmButtonText // io.github.derysudrajat.biometric/IosBiometricOptions.confirmButtonText|{}confirmButtonText[0]
+        final fun <get-confirmButtonText>(): kotlin/String? // io.github.derysudrajat.biometric/IosBiometricOptions.confirmButtonText.<get-confirmButtonText>|<get-confirmButtonText>(){}[0]
+    final val fallbackButtonText // io.github.derysudrajat.biometric/IosBiometricOptions.fallbackButtonText|{}fallbackButtonText[0]
+        final fun <get-fallbackButtonText>(): kotlin/String // io.github.derysudrajat.biometric/IosBiometricOptions.fallbackButtonText.<get-fallbackButtonText>|<get-fallbackButtonText>(){}[0]
+    final val passcodeButtonText // io.github.derysudrajat.biometric/IosBiometricOptions.passcodeButtonText|{}passcodeButtonText[0]
+        final fun <get-passcodeButtonText>(): kotlin/String // io.github.derysudrajat.biometric/IosBiometricOptions.passcodeButtonText.<get-passcodeButtonText>|<get-passcodeButtonText>(){}[0]
+
+    final fun component1(): kotlin/String? // io.github.derysudrajat.biometric/IosBiometricOptions.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.derysudrajat.biometric/IosBiometricOptions.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.derysudrajat.biometric/IosBiometricOptions.component3|component3(){}[0]
+    final fun component4(): kotlin/Long? // io.github.derysudrajat.biometric/IosBiometricOptions.component4|component4(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Long? = ...): io.github.derysudrajat.biometric/IosBiometricOptions // io.github.derysudrajat.biometric/IosBiometricOptions.copy|copy(kotlin.String?;kotlin.String;kotlin.String;kotlin.Long?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.derysudrajat.biometric/IosBiometricOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.derysudrajat.biometric/IosBiometricOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.derysudrajat.biometric/IosBiometricOptions.toString|toString(){}[0]
 }
 
 final fun io.github.derysudrajat.biometric/createBiometricLauncher(kotlin/Function1<io.github.derysudrajat.biometric/BiometricResult, kotlin/Unit>): io.github.derysudrajat.biometric/BiometricLauncher // io.github.derysudrajat.biometric/createBiometricLauncher|createBiometricLauncher(kotlin.Function1<io.github.derysudrajat.biometric.BiometricResult,kotlin.Unit>){}[0]

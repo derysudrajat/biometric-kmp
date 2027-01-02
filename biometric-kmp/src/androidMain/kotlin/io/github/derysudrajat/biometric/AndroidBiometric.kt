@@ -5,6 +5,8 @@ import androidx.biometric.AuthenticationRequest
 import androidx.biometric.AuthenticationRequest.Companion.biometricRequest
 import androidx.biometric.AuthenticationResult
 import androidx.biometric.BiometricPrompt
+import androidx.biometric.PromptContentItemBulletedText
+import androidx.biometric.PromptContentItemPlainText
 import androidx.biometric.registerForAuthenticationResult
 
 /**
@@ -17,22 +19,30 @@ import androidx.biometric.registerForAuthenticationResult
 public fun ComponentActivity.registerBiometricLauncher(
     onResult: (BiometricResult) -> Unit,
 ): BiometricLauncher {
+    var fallbacks = emptyList<BiometricFallback>()
     val launcher = registerForAuthenticationResult { result ->
-        onResult(result.toBiometricResult())
+        onResult(result.toBiometricResult(fallbacks))
     }
-    return BiometricLauncher { request -> launcher.launch(request.toAuthenticationRequest()) }
+    return BiometricLauncher { request ->
+        fallbacks = request.fallbacks
+        launcher.launch(request.toAuthenticationRequest())
+    }
 }
 
 /** Maps a [BiometricRequest] to an androidx.biometric 1.4 request. */
 @InternalBiometricApi
 public fun BiometricRequest.toAuthenticationRequest(): AuthenticationRequest {
-    val fallback = if (allowDeviceCredential) {
-        AuthenticationRequest.Biometric.Fallback.DeviceCredential
-    } else {
-        AuthenticationRequest.Biometric.Fallback.CustomOption(cancelText)
+    val options = buildList {
+        fallbacks.forEach { add(it.toCustomOption()) }
+        if (allowDeviceCredential) {
+            add(AuthenticationRequest.Biometric.Fallback.DeviceCredential)
+        } else if (fallbacks.isEmpty()) {
+            add(AuthenticationRequest.Biometric.Fallback.CustomOption(cancelText))
+        }
     }
-    return biometricRequest(title, fallback) {
+    return biometricRequest(title, *options.toTypedArray()) {
         subtitle?.let { setSubtitle(it) }
+        summary?.let { setContent(it.toBodyContent()) }
         setMinStrength(
             when (strength) {
                 BiometricStrength.Strong -> AuthenticationRequest.Biometric.Strength.Class3()
@@ -42,14 +52,38 @@ public fun BiometricRequest.toAuthenticationRequest(): AuthenticationRequest {
     }
 }
 
-/** Maps an androidx.biometric 1.4 result to a [BiometricResult]. */
+private fun BiometricSummary.toBodyContent(): AuthenticationRequest.BodyContent =
+    AuthenticationRequest.BodyContent.VerticalList(
+        title.orEmpty(),
+        items.map { if (bulleted) PromptContentItemBulletedText(it) else PromptContentItemPlainText(it) },
+    )
+
+private fun BiometricFallback.toCustomOption() = AuthenticationRequest.Biometric.Fallback.CustomOption(
+    text,
+    when (icon) {
+        BiometricFallbackIcon.Password -> AuthenticationRequest.Biometric.Fallback.ICON_TYPE_PASSWORD
+        BiometricFallbackIcon.QrCode -> AuthenticationRequest.Biometric.Fallback.ICON_TYPE_QR_CODE
+        BiometricFallbackIcon.Account -> AuthenticationRequest.Biometric.Fallback.ICON_TYPE_ACCOUNT
+        BiometricFallbackIcon.Generic -> AuthenticationRequest.Biometric.Fallback.ICON_TYPE_GENERIC
+    },
+)
+
+/**
+ * Maps an androidx.biometric 1.4 result to a [BiometricResult].
+ *
+ * @param fallbacks the fallbacks of the request that produced this result.
+ */
 @InternalBiometricApi
-public fun AuthenticationResult.toBiometricResult(): BiometricResult = when (this) {
+public fun AuthenticationResult.toBiometricResult(fallbacks: List<BiometricFallback>): BiometricResult = when (this) {
     is AuthenticationResult.Success -> BiometricResult.Success
-    // The only custom fallback we add is the cancel button.
-    is AuthenticationResult.CustomFallbackSelected -> BiometricResult.Canceled
+    is AuthenticationResult.CustomFallbackSelected -> customFallbackToResult(fallback.text, fallbacks)
     is AuthenticationResult.Error -> errorCode.toBiometricResult(errString.toString())
 }
+
+/** A custom option is one of [fallbacks] (matched by unique text) or our own cancel button. */
+internal fun customFallbackToResult(text: String, fallbacks: List<BiometricFallback>): BiometricResult =
+    fallbacks.firstOrNull { it.text == text }?.let { BiometricResult.FallbackSelected(it) }
+        ?: BiometricResult.Canceled
 
 internal fun Int.toBiometricResult(message: String?): BiometricResult = when (this) {
     BiometricPrompt.ERROR_USER_CANCELED,

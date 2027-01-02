@@ -6,4 +6,16 @@
 // - Show declarations: true
 
 // Library unique name: <biometric-kmp:biometric-kmp-compose>
+abstract interface io.github.derysudrajat.biometric.compose/BiometricReviewScope { // io.github.derysudrajat.biometric.compose/BiometricReviewScope|null[0]
+    abstract val isAuthenticating // io.github.derysudrajat.biometric.compose/BiometricReviewScope.isAuthenticating|{}isAuthenticating[0]
+        abstract fun <get-isAuthenticating>(): kotlin/Boolean // io.github.derysudrajat.biometric.compose/BiometricReviewScope.isAuthenticating.<get-isAuthenticating>|<get-isAuthenticating>(){}[0]
+    abstract val request // io.github.derysudrajat.biometric.compose/BiometricReviewScope.request|{}request[0]
+        abstract fun <get-request>(): io.github.derysudrajat.biometric/BiometricRequest // io.github.derysudrajat.biometric.compose/BiometricReviewScope.request.<get-request>|<get-request>(){}[0]
+
+    abstract fun cancel() // io.github.derysudrajat.biometric.compose/BiometricReviewScope.cancel|cancel(){}[0]
+    abstract fun confirm() // io.github.derysudrajat.biometric.compose/BiometricReviewScope.confirm|confirm(){}[0]
+    abstract fun selectFallback(io.github.derysudrajat.biometric/BiometricFallback) // io.github.derysudrajat.biometric.compose/BiometricReviewScope.selectFallback|selectFallback(io.github.derysudrajat.biometric.BiometricFallback){}[0]
+}
+
 final fun io.github.derysudrajat.biometric.compose/rememberBiometricLauncher(kotlin/Function1<io.github.derysudrajat.biometric/BiometricResult, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int): io.github.derysudrajat.biometric/BiometricLauncher // io.github.derysudrajat.biometric.compose/rememberBiometricLauncher|rememberBiometricLauncher(kotlin.Function1<io.github.derysudrajat.biometric.BiometricResult,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun io.github.derysudrajat.biometric.compose/rememberBiometricLauncher(kotlin/Function3<io.github.derysudrajat.biometric.compose/BiometricReviewScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function1<io.github.derysudrajat.biometric/BiometricResult, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int): io.github.derysudrajat.biometric/BiometricLauncher // io.github.derysudrajat.biometric.compose/rememberBiometricLauncher|rememberBiometricLauncher(kotlin.Function3<io.github.derysudrajat.biometric.compose.BiometricReviewScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function1<io.github.derysudrajat.biometric.BiometricResult,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]

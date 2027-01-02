@@ -14,30 +14,69 @@ public final class io/github/derysudrajat/biometric/BiometricError : java/lang/E
 	public static fun values ()[Lio/github/derysudrajat/biometric/BiometricError;
 }
 
+public final class io/github/derysudrajat/biometric/BiometricFallback {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricFallbackIcon;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricFallbackIcon;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricFallbackIcon;)Lio/github/derysudrajat/biometric/BiometricFallback;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricFallback;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricFallbackIcon;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricFallback;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIcon ()Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricFallbackIcon : java/lang/Enum {
+	public static final field Account Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public static final field Generic Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public static final field Password Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public static final field QrCode Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+	public static fun values ()[Lio/github/derysudrajat/biometric/BiometricFallbackIcon;
+}
+
 public abstract interface class io/github/derysudrajat/biometric/BiometricLauncher {
 	public abstract fun launch (Lio/github/derysudrajat/biometric/BiometricRequest;)V
 }
 
 public final class io/github/derysudrajat/biometric/BiometricRequest {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public static final field Companion Lio/github/derysudrajat/biometric/BiometricRequest$Companion;
+	public static final field MAX_FALLBACKS I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;Lio/github/derysudrajat/biometric/BiometricSummary;Ljava/util/List;Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;Lio/github/derysudrajat/biometric/IosBiometricOptions;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;Lio/github/derysudrajat/biometric/BiometricSummary;Ljava/util/List;Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;Lio/github/derysudrajat/biometric/IosBiometricOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lio/github/derysudrajat/biometric/IosBiometricOptions;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lio/github/derysudrajat/biometric/BiometricStrength;
 	public final fun component5 ()Z
 	public final fun component6 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;)Lio/github/derysudrajat/biometric/BiometricRequest;
-	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricRequest;
+	public final fun component7 ()Lio/github/derysudrajat/biometric/BiometricSummary;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;Lio/github/derysudrajat/biometric/BiometricSummary;Ljava/util/List;Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;Lio/github/derysudrajat/biometric/IosBiometricOptions;)Lio/github/derysudrajat/biometric/BiometricRequest;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/derysudrajat/biometric/BiometricStrength;ZLjava/lang/String;Lio/github/derysudrajat/biometric/BiometricSummary;Ljava/util/List;Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;Lio/github/derysudrajat/biometric/IosBiometricOptions;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricRequest;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAllowDeviceCredential ()Z
 	public final fun getCancelText ()Ljava/lang/String;
+	public final fun getFallbacks ()Ljava/util/List;
+	public final fun getIosOptions ()Lio/github/derysudrajat/biometric/IosBiometricOptions;
 	public final fun getReason ()Ljava/lang/String;
+	public final fun getReviewSheetMode ()Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
 	public final fun getStrength ()Lio/github/derysudrajat/biometric/BiometricStrength;
 	public final fun getSubtitle ()Ljava/lang/String;
+	public final fun getSummary ()Lio/github/derysudrajat/biometric/BiometricSummary;
 	public final fun getTitle ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricRequest$Companion {
 }
 
 public abstract interface class io/github/derysudrajat/biometric/BiometricResult {
@@ -64,11 +103,31 @@ public final class io/github/derysudrajat/biometric/BiometricResult$Failure : io
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/derysudrajat/biometric/BiometricResult$FallbackSelected : io/github/derysudrajat/biometric/BiometricResult {
+	public fun <init> (Lio/github/derysudrajat/biometric/BiometricFallback;)V
+	public final fun component1 ()Lio/github/derysudrajat/biometric/BiometricFallback;
+	public final fun copy (Lio/github/derysudrajat/biometric/BiometricFallback;)Lio/github/derysudrajat/biometric/BiometricResult$FallbackSelected;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricResult$FallbackSelected;Lio/github/derysudrajat/biometric/BiometricFallback;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricResult$FallbackSelected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFallback ()Lio/github/derysudrajat/biometric/BiometricFallback;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/derysudrajat/biometric/BiometricResult$Success : io/github/derysudrajat/biometric/BiometricResult {
 	public static final field INSTANCE Lio/github/derysudrajat/biometric/BiometricResult$Success;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/derysudrajat/biometric/BiometricReviewSheetMode : java/lang/Enum {
+	public static final field Always Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
+	public static final field Never Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
+	public static final field WhenNeeded Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
+	public static fun values ()[Lio/github/derysudrajat/biometric/BiometricReviewSheetMode;
 }
 
 public final class io/github/derysudrajat/biometric/BiometricStrength : java/lang/Enum {
@@ -79,6 +138,41 @@ public final class io/github/derysudrajat/biometric/BiometricStrength : java/lan
 	public static fun values ()[Lio/github/derysudrajat/biometric/BiometricStrength;
 }
 
+public final class io/github/derysudrajat/biometric/BiometricSummary {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Z)Lio/github/derysudrajat/biometric/BiometricSummary;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/BiometricSummary;Ljava/util/List;Ljava/lang/String;ZILjava/lang/Object;)Lio/github/derysudrajat/biometric/BiometricSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBulleted ()Z
+	public final fun getItems ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract interface annotation class io/github/derysudrajat/biometric/InternalBiometricApi : java/lang/annotation/Annotation {
+}
+
+public final class io/github/derysudrajat/biometric/IosBiometricOptions {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;)Lio/github/derysudrajat/biometric/IosBiometricOptions;
+	public static synthetic fun copy$default (Lio/github/derysudrajat/biometric/IosBiometricOptions;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Lio/github/derysudrajat/biometric/IosBiometricOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccentColorArgb ()Ljava/lang/Long;
+	public final fun getConfirmButtonText ()Ljava/lang/String;
+	public final fun getFallbackButtonText ()Ljava/lang/String;
+	public final fun getPasscodeButtonText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
